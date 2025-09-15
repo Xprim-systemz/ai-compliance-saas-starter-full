@@ -1,0 +1,25 @@
+{
+  "id": "gdpr_baseline_v1",
+  "sections": [
+    {
+      "title": "Data Mapping",
+      "questions": [
+        {"key":"records.processing","type":"bool","label":"Do you maintain Records of Processing Activities (RoPA)?"},
+        {"key":"lawful.bases","type":"multiselect","options":["Consent","Contract","Legal Obligation","Vital Interests","Public Task","Legitimate Interests"]}
+      ]
+    },
+    {
+      "title":"Rights Requests",
+      "questions":[
+        {"key":"dsar.process","type":"bool","label":"Can you fulfill DSRs within one month?"}
+      ]
+    },
+    {
+      "title":"Governance",
+      "questions":[
+        {"key":"dpo.required","type":"bool","label":"Are you a public authority or large‑scale processing special data?"},
+        {"key":"dpo.appointed","type":"bool","label":"Have you appointed a DPO?"}
+      ]
+    }
+  ]
+}

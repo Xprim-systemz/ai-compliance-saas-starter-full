@@ -1,0 +1,25 @@
+# root
+.DS_Store
+.env
+.env.local
+*.log
+
+# api
+api/node_modules/
+api/.env
+api/.env.local
+api/dist/
+api/coverage/
+
+# web
+web/node_modules/
+web/.env
+web/.env.local
+web/.next/
+web/out/
+web/.turbo/
+web/coverage/
+
+# misc
+**/tmp/
+**/.cache/

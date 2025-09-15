@@ -1,0 +1,152 @@
+// schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Org {
+  id             String          @id @default(cuid())
+  name           String
+  country        String?
+  createdAt      DateTime        @default(now())
+  users          OrgUser[]
+  questionnaires Questionnaire[]
+  evidences      Evidence[]
+  reports        Report[]
+  tasks          Task[]
+  audits         AuditEvent[]
+}
+
+model OrgUser {
+  id        String   @id @default(cuid())
+  orgId     String
+  email     String
+  role      Role     @default(MEMBER)
+  createdAt DateTime @default(now())
+  org       Org      @relation(fields: [orgId], references: [id])
+
+  @@unique([orgId, email])
+  @@index([orgId])
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  AUDITOR
+}
+
+model Questionnaire {
+  id          String   @id @default(cuid())
+  orgId       String
+  kind        QKind
+  status      QStatus  @default(DRAFT)
+  answers     Json?
+  score       Float?
+  aiActRisk   AIRisk?
+  lawfulBases Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  org         Org      @relation(fields: [orgId], references: [id])
+
+  @@index([orgId])
+}
+
+enum QKind {
+  GDPR_BASELINE
+  GDPR_DPIA
+  AI_ACT_BASELINE
+  AI_IMPACT
+  ISO_42001_READINESS
+}
+
+enum QStatus {
+  DRAFT
+  SUBMITTED
+  SCORED
+  APPROVED
+}
+
+enum AIRisk {
+  UNACCEPTABLE
+  HIGH
+  LIMITED
+  MINIMAL
+}
+
+model Evidence {
+  id         String       @id @default(cuid())
+  orgId      String
+  title      String
+  url        String
+  hash       String
+  kind       EvidenceKind
+  uploadedBy String
+  createdAt  DateTime     @default(now())
+  org        Org          @relation(fields: [orgId], references: [id])
+
+  @@index([orgId])
+}
+
+enum EvidenceKind {
+  POLICY_RECORD
+  DPA_RECORD
+  DPIA_REPORT
+  TRAINING_LOG
+  VENDOR_DPA
+  DATA_MAP
+  ROPA
+}
+
+model Report {
+  id        String     @id @default(cuid())
+  orgId     String
+  title     String
+  kind      ReportKind
+  url       String
+  createdAt DateTime   @default(now())
+  org       Org        @relation(fields: [orgId], references: [id])
+
+  @@index([orgId])
+}
+
+enum ReportKind {
+  GDPR_GAP
+  AI_ACT_ASSESSMENT
+  ISO_42001_GAP
+}
+
+model Task {
+  id         String     @id @default(cuid())
+  orgId      String
+  title      String
+  due        DateTime
+  status     TaskStatus @default(OPEN)
+  ownerEmail String?
+  org        Org        @relation(fields: [orgId], references: [id])
+
+  @@index([orgId])
+}
+
+enum TaskStatus {
+  OPEN
+  DONE
+  WAIVED
+}
+
+model AuditEvent {
+  id        String   @id @default(cuid())
+  orgId     String
+  actor     String
+  action    String
+  data      Json?
+  createdAt DateTime @default(now())
+  org       Org      @relation(fields: [orgId], references: [id])
+
+  @@index([orgId, createdAt])
+}

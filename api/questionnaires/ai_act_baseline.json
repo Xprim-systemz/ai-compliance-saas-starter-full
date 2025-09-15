@@ -1,0 +1,16 @@
+{
+  "id":"ai_act_baseline_v1",
+  "sections":[
+    {
+      "title":"Use Case & Sector",
+      "questions":[
+        {"key":"ai.use.case","type":"text","label":"Describe the AI system's purpose"},
+        {"key":"sector","type":"text","label":"Industry/sector"},
+        {"key":"ai.biometric.identification","type":"bool","label":"Uses biometric ID/ categorization?"},
+        {"key":"ai.social.scoring","type":"bool","label":"Implements social scoring?"},
+        {"key":"ai.chatbot.customer","type":"bool","label":"Customer‑facing conversational AI?"},
+        {"key":"ai.emotion.recognition","type":"bool","label":"Emotion recognition?"}
+      ]
+    }
+  ]
+}
